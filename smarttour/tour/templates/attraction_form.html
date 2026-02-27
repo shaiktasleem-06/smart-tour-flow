@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Attraction Form</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink:#0d0d0d;
+  --cream:#f5f0e8;
+  --warm:#c8a96e;
+  --muted:#7a7168;
+  --card:#15130f;
+}
+
+body {
+  background: var(--ink);
+  color: var(--cream);
+  font-family:'DM Sans', sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+.form-card {
+  background:var(--card);
+  padding:50px;
+  border:1px solid rgba(200,169,110,0.2);
+  width:450px;
+}
+
+h2 {
+  font-family:'Cormorant Garamond', serif;
+  font-weight:300;
+  margin-bottom:35px;
+}
+
+label {
+  display:block;
+  font-size:0.75rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  margin-bottom:6px;
+  color:var(--muted);
+}
+
+input, select {
+  width:100%;
+  padding:12px;
+  margin-bottom:20px;
+  background:transparent;
+  border:1px solid rgba(200,169,110,0.3);
+  color:var(--cream);
+}
+
+button {
+  width:100%;
+  padding:14px;
+  background:var(--warm);
+  border:none;
+  color:var(--ink);
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+}
+</style>
+</head>
+<body>
+
+<div class="form-card">
+  <h2>{{ title }}</h2>
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+  </form>
+</div>
+
+</body>
+</html>

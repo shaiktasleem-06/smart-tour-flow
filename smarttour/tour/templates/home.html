@@ -1,0 +1,249 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Tour — Virtual Exploration</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ink: #0d0d0d;
+  --cream: #f5f0e8;
+  --warm: #c8a96e;
+  --warm-light: #e8d9b8;
+  --muted: #7a7168;
+}
+
+body {
+  background: var(--ink);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 60px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.85), transparent);
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--cream);
+  text-decoration: none;
+}
+
+.logo span { color: var(--warm); }
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--warm-light);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--warm); }
+
+.nav-cta {
+  border: 1px solid var(--warm);
+  padding: 10px 24px;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--warm);
+  transition: 0.3s;
+}
+
+.nav-cta:hover {
+  background: var(--warm);
+  color: var(--ink);
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 60px;
+}
+
+.hero-content {
+  max-width: 800px;
+}
+
+.hero-eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--warm);
+  margin-bottom: 28px;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  margin-bottom: 30px;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--warm);
+}
+
+.hero-desc {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-bottom: 40px;
+  max-width: 500px;
+}
+
+.btn-primary {
+  background: var(--warm);
+  color: var(--ink);
+  padding: 14px 40px;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-block;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 8px 40px rgba(200,169,110,0.35);
+}
+
+/* CTA SECTION */
+.cta-section {
+  padding: 120px 60px;
+  text-align: center;
+}
+
+.cta-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 300;
+  margin-bottom: 20px;
+}
+
+.cta-section em { color: var(--warm); }
+
+.cta-section p {
+  color: var(--muted);
+  margin-bottom: 40px;
+}
+
+/* FOOTER */
+footer {
+  border-top: 1px solid rgba(200,169,110,0.2);
+  padding: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.footer-links a:hover { color: var(--warm); }
+
+.footer-copy {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  nav { padding: 20px; }
+  .hero { padding: 0 20px; }
+  footer { flex-direction: column; gap: 20px; text-align: center; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="{% url 'home' %}" class="logo">Smart<span>Tour</span></a>
+
+  <ul class="nav-links">
+    <li><a href="{% url 'login' %}">Login</a></li>
+    <li><a href="{% url 'register' %}">Register</a></li>
+  </ul>
+
+  <a href="{% url 'login' %}" class="nav-cta">Start Exploring</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Immersive 360° Experiences</div>
+    <h1 class="hero-title">
+      Explore the <em>World</em><br>
+      With Intelligent Tours
+    </h1>
+    <p class="hero-desc">
+      Personalized tour routes and immersive virtual exploration.
+      Discover monuments, museums, and destinations in smarter ways.
+    </p>
+    <a href="{% url 'login' %}" class="btn-primary">Get Started</a>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Begin Your <em>Journey</em> Today</h2>
+  <p>Scan, explore, and experience destinations like never before.</p>
+  <a href="{% url 'register' %}" class="btn-primary">Create Account</a>
+</section>
+
+<footer>
+  <a href="{% url 'home' %}" class="logo">Smart<span>Tour</span></a>
+
+  <ul class="footer-links">
+    <li><a href="{% url 'login' %}">Login</a></li>
+    <li><a href="{% url 'register' %}">Register</a></li>
+  </ul>
+
+  <div class="footer-copy">© 2026 Smart Tour. All rights reserved.</div>
+</footer>
+
+</body>
+</html>

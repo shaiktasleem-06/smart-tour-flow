@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Smart Tour</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink: #0d0d0d;
+  --cream: #f5f0e8;
+  --warm: #c8a96e;
+  --muted: #7a7168;
+  --card: #15130f;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--ink);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* NAVIGATION */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 24px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(to bottom, rgba(13,13,13,0.95), transparent);
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.08em;
+}
+
+.logo span { color: var(--warm); }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.username {
+  font-size: 0.85rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+.logout-btn {
+  border: 1px solid var(--warm);
+  padding: 8px 20px;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--warm);
+  background: transparent;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background: var(--warm);
+  color: var(--ink);
+}
+
+/* MAIN CONTENT */
+.dashboard {
+  padding: 140px 60px 80px;
+}
+
+.dashboard h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem;
+  font-weight: 300;
+  margin-bottom: 20px;
+}
+
+.dashboard h1 em {
+  font-style: italic;
+  color: var(--warm);
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-bottom: 60px;
+  font-size: 0.95rem;
+}
+
+/* CARD GRID */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.card {
+  background: var(--card);
+  padding: 40px;
+  border: 1px solid rgba(200,169,110,0.1);
+  transition: 0.4s;
+  text-decoration: none;
+  color: var(--cream);
+}
+
+.card:hover {
+  border-color: var(--warm);
+  transform: translateY(-6px);
+}
+
+.card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+  margin-bottom: 15px;
+}
+
+.card p {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.card span {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--warm);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  nav { padding: 20px; }
+  .dashboard { padding: 120px 20px; }
+  .card-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Smart<span>Tour</span></div>
+
+  <div class="nav-right">
+    <div class="username">
+      Logged in as {{ request.user.username }}
+    </div>
+
+    <form method="post" action="{% url 'logout' %}">
+      {% csrf_token %}
+      <button type="submit" class="logout-btn">Logout</button>
+    </form>
+  </div>
+</nav>
+
+<!-- MAIN DASHBOARD -->
+<div class="dashboard">
+
+  <h1>Welcome Back, <em>{{ request.user.username }}</em></h1>
+  <p class="subtitle">
+    Manage your attractions, generate intelligent routes, and explore immersive virtual tours.
+  </p>
+
+  <div class="card-grid">
+
+    <a href="{% url 'attraction_list' %}" class="card">
+      <h3>Manage Attractions</h3>
+      <p>Add, edit, or remove destinations in your tour system.</p>
+      <span>Open Manager →</span>
+    </a>
+
+    <a href="{% url 'start' %}" class="card">
+      <h3>Generate Tour</h3>
+      <p>Create optimized routes based on user preferences and time constraints.</p>
+      <span>Start Routing →</span>
+    </a>
+
+    <a href="{% url 'virtual_tours' %}" class="card">
+      <h3>Virtual Tours</h3>
+      <p>Launch immersive 360° experiences of featured destinations.</p>
+      <span>Explore Tours →</span>
+    </a>
+
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+<h2>Your Personalized Route</h2>
+
+<ul>
+  {% for place in route %}
+    <li>{{ place.name }} - {{ place.visit_time }} minutes</li>
+  {% endfor %}
+</ul>
+
+<p>Total Time Used: {{ total }} minutes</p>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Delete Attraction</title>
+
+<style>
+body {
+  background:#0d0d0d;
+  color:#f5f0e8;
+  font-family:sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.card {
+  background:#15130f;
+  padding:50px;
+  border:1px solid rgba(200,169,110,0.2);
+  text-align:center;
+}
+
+button {
+  padding:12px 30px;
+  background:#ff6b6b;
+  border:none;
+  color:white;
+  margin-top:20px;
+}
+
+a {
+  display:block;
+  margin-top:15px;
+  color:#c8a96e;
+  text-decoration:none;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h2>Delete "{{ object.name }}"?</h2>
+
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">Confirm Delete</button>
+  </form>
+
+  <a href="{% url 'attraction_list' %}">Cancel</a>
+</div>
+
+</body>
+</html>

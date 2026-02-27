@@ -1,0 +1,12 @@
+<h2>Smart Tour</h2>
+<form method="post">
+  {% csrf_token %}
+
+  <label>Available Time (minutes):</label><br>
+  <input type="number" name="time" required><br><br>
+
+  <label>Category:</label><br>
+  <input type="text" name="category" required><br><br>
+
+  <button type="submit">Generate Route</button>
+</form>

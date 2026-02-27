@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Generate Tour | Smart Tour</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/semantic-ui@2.5.0/dist/semantic.min.css">
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/semantic-ui@2.5.0/dist/semantic.min.js"></script>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            min-height: 100vh;
+        }
+
+        .tour-container {
+            margin-top: 60px;
+        }
+
+        .tour-card {
+            border-radius: 15px !important;
+            padding: 30px !important;
+        }
+
+        .ui.header {
+            margin-bottom: 30px;
+        }
+
+        .submit-btn {
+            margin-top: 20px !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="ui container tour-container">
+
+    <div class="ui raised very padded segment tour-card">
+
+        <h2 class="ui center aligned header">
+            Generate Your Personalized Tour
+        </h2>
+
+        <form class="ui form" method="POST" action="{% url 'start' %}">
+            {% csrf_token %}
+
+            <!-- Time Available -->
+            <div class="field">
+                <label>Time Available (in hours)</label>
+                <select name="time_available" class="ui dropdown" required>
+                    <option value="">Select Duration</option>
+                    <option value="1">1 Hour</option>
+                    <option value="2">2 Hours</option>
+                    <option value="3">3 Hours</option>
+                    <option value="4">Half Day (4 Hours)</option>
+                    <option value="8">Full Day (8 Hours)</option>
+                </select>
+            </div>
+
+            <!-- Interests -->
+            <div class="field">
+                <label>Select Your Interests</label>
+                <div class="ui checkbox">
+                    <input type="checkbox" name="interests" value="history">
+                    <label>History</label>
+                </div>
+                <br><br>
+                <div class="ui checkbox">
+                    <input type="checkbox" name="interests" value="nature">
+                    <label>Nature</label>
+                </div>
+                <br><br>
+                <div class="ui checkbox">
+                    <input type="checkbox" name="interests" value="architecture">
+                    <label>Architecture</label>
+                </div>
+                <br><br>
+                <div class="ui checkbox">
+                    <input type="checkbox" name="interests" value="art">
+                    <label>Art & Culture</label>
+                </div>
+            </div>
+
+            <!-- Walking Pace -->
+            <div class="field">
+                <label>Preferred Pace</label>
+                <select name="pace" class="ui dropdown" required>
+                    <option value="">Select Pace</option>
+                    <option value="slow">Slow & Relaxed</option>
+                    <option value="moderate">Moderate</option>
+                    <option value="fast">Fast & Efficient</option>
+                </select>
+            </div>
+
+            <!-- Submit -->
+            <button class="ui primary fluid large button submit-btn" type="submit">
+                Generate Smart Route
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+    $('.ui.dropdown').dropdown();
+    $('.ui.checkbox').checkbox();
+</script>
+
+</body>
+</html>
